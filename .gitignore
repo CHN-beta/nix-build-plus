@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target/
+/Cargo.lock.bak
+**/*.rs.bk
+
+# Nix build & direnv artifacts
+/result
+/result-*
+/.direnv/
+
+# Local runtime config & logs
+/config.yaml
+*.log

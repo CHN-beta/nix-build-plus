@@ -1,0 +1,32 @@
+# nix-build-plus configuration example
+# CLI flags (--total-cores, --big-parallel-cores, --default-cores, etc.) override values here.
+
+# Global CPU core budget shared across all concurrent local builds.
+# Defaults to host CPU count if omitted.
+total_cores: 16
+
+# Maximum concurrent substituter downloads.
+max_downloads: 8
+
+# Maximum concurrent narinfo HTTP probes during dependency discovery.
+max_probes: 32
+
+# Optional override for Nix substituters (if omitted, read from `nix config show substituters`).
+# substituters:
+#   - https://cache.nixos.org
+
+# Base cgroup v2 directory (must be on a cgroup2 filesystem).
+cgroup_root: /sys/fs/cgroup
+
+profiles:
+  # Used for derivations declaring `big-parallel` in requiredSystemFeatures.
+  big_parallel:
+    cores: 1
+    # max_jobs: 4
+    # memory_max: "16G"
+
+  # Used for derivations without `big-parallel`.
+  default:
+    cores: 16
+    # max_jobs: 2
+    # memory_max: "32G"
